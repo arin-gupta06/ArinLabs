@@ -12,6 +12,7 @@ import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { CustomCursor } from './components/CustomCursor';
 import { AmbientBackground } from './components/AmbientBackground';
 import { ScrollProgressBeacon } from './components/ScrollProgressBeacon';
+import { AmbientMusicPlayer } from './components/AmbientMusicPlayer';
 import { PROJECTS, Project } from './data/projects';
 
 export function App() {
@@ -106,6 +107,9 @@ export function App() {
 
       {/* Floating Vertical Scroll Beacon & Back-To-Top Tag */}
       <ScrollProgressBeacon />
+
+      {/* Continuous Pleasant Ambient Music Player */}
+      <AmbientMusicPlayer />
 
       {/* Retro Stamp Footer */}
       <Footer />

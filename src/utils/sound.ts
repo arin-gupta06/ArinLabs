@@ -55,7 +55,7 @@ class SoundFX {
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(1200, now);
 
-      gain.gain.setValueAtTime(0.012, now);
+      gain.gain.setValueAtTime(0.024, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
 
       osc.connect(filter);
@@ -94,7 +94,7 @@ class SoundFX {
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(900, now);
 
-      gain.gain.setValueAtTime(0.028, now);
+      gain.gain.setValueAtTime(0.055, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
 
       osc1.connect(filter);
@@ -135,7 +135,7 @@ class SoundFX {
 
         const startTime = now + idx * 0.05;
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(0.02, startTime + 0.015);
+        gain.gain.linearRampToValueAtTime(0.045, startTime + 0.015);
         gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.28);
 
         osc.connect(filter);
@@ -175,7 +175,7 @@ class SoundFX {
 
         const start = now + idx * 0.04;
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(0.018, start + 0.05);
+        gain.gain.linearRampToValueAtTime(0.045, start + 0.05);
         gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.6);
 
         osc.connect(filter);
@@ -207,7 +207,7 @@ class SoundFX {
 
         const startTime = now + idx * 0.06;
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(0.022, startTime + 0.02);
+        gain.gain.linearRampToValueAtTime(0.055, startTime + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.4);
 
         osc.connect(gain);
