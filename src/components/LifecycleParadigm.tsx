@@ -139,37 +139,26 @@ export const LifecycleParadigm: React.FC = () => {
                     </div>
 
                     {/* Stage Title in Giant FLST Headline */}
-                    <h3 className="font-headline text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[0.95]">
+                    <h3 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white leading-tight">
                       {stage.title}
                     </h3>
 
-                    {/* Tagline */}
-                    <p
-                      className="text-base sm:text-lg font-mono font-semibold"
-                      style={{ color: accent }}
-                    >
-                      {stage.tagline}
-                    </p>
-
-                    {/* Description Paragraph */}
+                    {/* Concise Narrative Hypothesis */}
                     <p className="text-sm sm:text-base text-gray-300 font-sans leading-relaxed max-w-xl">
                       {stage.description}
                     </p>
 
-                    {/* Deliverables Checklist */}
+                    {/* Deliverables: Minimalist Airy Pills */}
                     <div className="pt-2">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-gray-400 block mb-3 font-bold">
-                        KEY ARCHITECTURAL DELIVERABLES:
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="flex flex-wrap gap-2">
                         {deliverables.map((item, dIdx) => (
-                          <div
+                          <span
                             key={dIdx}
-                            className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-200"
+                            className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300 flex items-center gap-1.5"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: accent }} />
-                            <span className="truncate">{item}</span>
-                          </div>
+                            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
+                            <span>{item}</span>
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -177,7 +166,7 @@ export const LifecycleParadigm: React.FC = () => {
 
                   {/* Right Column: Relatable Atmospheric Photography & Tech Frame */}
                   <div className="lg:col-span-5 relative">
-                    <div className="relative rounded-3xl overflow-hidden border-2 border-white/15 bg-black/60 shadow-2xl group/img h-[280px] sm:h-[340px] md:h-[380px] flex flex-col justify-between p-4">
+                    <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-black/60 shadow-2xl group/img h-[260px] sm:h-[300px] md:h-[340px] flex flex-col justify-between p-4">
                       {/* Background Relatable Photograph */}
                       <img
                         src={imageInfo.url}
@@ -185,19 +174,19 @@ export const LifecycleParadigm: React.FC = () => {
                         className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover/img:opacity-80 group-hover/img:scale-105 transition-all duration-700 ease-out"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20" />
 
                       {/* Top Header Badge inside the Photo Frame */}
                       <div className="relative z-10 flex items-center justify-between">
                         <div
-                          className="w-10 h-10 rounded-2xl flex items-center justify-center shadow-lg backdrop-blur-md border"
+                          className="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg backdrop-blur-md border"
                           style={{
                             backgroundColor: `${accent}25`,
                             borderColor: `${accent}60`,
                             color: accent,
                           }}
                         >
-                          <Icon className="w-5 h-5 stroke-[2.2]" />
+                          <Icon className="w-4 h-4 stroke-[2.2]" />
                         </div>
 
                         <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-black/80 backdrop-blur-md text-white border border-white/20 uppercase tracking-wider">
@@ -207,24 +196,18 @@ export const LifecycleParadigm: React.FC = () => {
 
                       {/* Giant Subtle Watermark Digit in corner */}
                       <div
-                        className="absolute bottom-2 right-4 font-headline text-8xl sm:text-9xl font-bold select-none leading-none opacity-20 pointer-events-none"
+                        className="absolute bottom-2 right-4 font-headline text-8xl sm:text-9xl font-bold select-none leading-none opacity-15 pointer-events-none"
                         style={{ color: accent }}
                       >
                         0{idx + 1}
                       </div>
 
-                      {/* Bottom Caption Pill */}
-                      <div className="relative z-10 p-3.5 rounded-2xl bg-black/85 backdrop-blur-md border border-white/15">
-                        <div
-                          className="text-[10px] font-mono uppercase font-bold tracking-wider mb-1 flex items-center gap-1.5"
-                          style={{ color: accent }}
-                        >
+                      {/* Bottom Clean Floating Label Pill */}
+                      <div className="relative z-10">
+                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[11px] font-mono text-gray-200">
                           <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
                           <span>{imageInfo.label}</span>
-                        </div>
-                        <p className="text-xs font-mono text-gray-300 line-clamp-2 leading-relaxed">
-                          {imageInfo.caption}
-                        </p>
+                        </span>
                       </div>
                     </div>
                   </div>

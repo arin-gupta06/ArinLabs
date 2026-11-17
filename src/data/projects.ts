@@ -1730,25 +1730,25 @@ export const SYSTEM_STATS = [
   {
     number: '28',
     label: 'Total Projects Indexed',
-    description: 'Every single GitHub repository cataloged from genesis to present',
+    description: 'Cataloged from genesis to present',
     variant: 'lime'
   },
   {
     number: '36h',
     label: 'Crucible Sprints',
-    description: 'Hackathon marathons where breakthrough architectures were born',
+    description: 'Hackathon marathons & architectural pivots',
     variant: 'purple'
   },
   {
     number: '100%',
     label: 'Real Working Code',
-    description: 'Every project backed by public git commits, tests & architectures',
+    description: 'Public commits, benchmarks & test suites',
     variant: 'dark'
   },
   {
     number: '4 Stages',
     label: 'Lifecycle Paradigm',
-    description: 'Inception ➔ Crucible ➔ Hardening ➔ Present Evolution',
+    description: 'Inception to production evolution',
     variant: 'tint'
   }
 ];

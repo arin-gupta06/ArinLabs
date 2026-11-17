@@ -46,10 +46,10 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '01',
     shortName: 'MULTI-AGENT AI',
     name: 'AI & Observability',
-    breadcrumb: '01 — INFERENCE · TELEMETRY · ATTENTION WEIGHTING',
-    title: 'Observation-Driven AI & Behavioral Intelligence',
-    description: 'Zero-prompt inference engines monitoring traces to predict developer micro-workflows.',
-    stack: 'Python, FastAPI, PyTorch, Vector Embeddings, Redis',
+    breadcrumb: '01 · INFERENCE & TELEMETRY',
+    title: 'Behavioral AI & Micro-Workflows',
+    description: 'Zero-prompt inference engines predicting developer workflows via trace telemetry.',
+    stack: 'Python, FastAPI, PyTorch, Redis',
     ux: 'Sub-18ms Inference',
     deploy: 'Local On-Device + Vector Store',
     accent: '#8355F7',
@@ -64,10 +64,10 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '02',
     shortName: 'DISTRIBUTED BACKEND',
     name: 'Distributed & Platforms',
-    breadcrumb: '02 — DISTRIBUTED · LOW-LATENCY · SANDBOX EXECUTION',
-    title: 'Real-Time Battle Arenas & Distributed System Topologies',
-    description: 'High-throughput code sandboxes with sub-millisecond leaderboard sync and Docker cgroups isolation.',
-    stack: 'Node.js, TypeScript, WebSockets, Docker cgroups, Redis',
+    breadcrumb: '02 · DISTRIBUTED & EXECUTION',
+    title: 'Real-Time Arenas & Sandboxes',
+    description: 'High-throughput code execution sandboxes with sub-millisecond leaderboard sync.',
+    stack: 'Node.js, TypeScript, WebSockets, Docker, Redis',
     ux: 'Sub-12ms Desync Engine',
     deploy: 'Kubernetes, AWS ECS, Vercel',
     accent: '#D8FF63',
@@ -82,10 +82,10 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '03',
     shortName: 'SECURITY & DEVTOOLS',
     name: 'Developer Tools & AST',
-    breadcrumb: '03 — AST TRAVERSAL · 3D CARTOGRAPHY · GRAPHOLOGY',
-    title: 'Codebase Cartography & Architectural Knowledge Graphs',
+    breadcrumb: '03 · AST & KNOWLEDGE GRAPHS',
+    title: 'Codebase Cartography & AST Graphs',
     description: 'Multi-language AST visitor pipelines and 3D WebGL topography diagnosing architectural debt.',
-    stack: 'TypeScript, Python, WebGL/Three.js, D3.js, Graphology',
+    stack: 'TypeScript, Python, WebGL/Three.js, D3.js',
     ux: 'Web Worker Force Physics',
     deploy: 'Vercel, GitHub Actions Bot',
     accent: '#06B6D4',
@@ -100,8 +100,8 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '04',
     shortName: 'COMPUTER VISION',
     name: 'Computer Vision & Edge',
-    breadcrumb: '04 — YOLOv8 · REAL-TIME OCR · HARDWARE ACCELERATION',
-    title: 'Edge Surveillance & Automated Access Control Systems',
+    breadcrumb: '04 · VISION & EDGE SENSING',
+    title: 'Edge Surveillance & Access Systems',
     description: 'Real-time RTSP camera vision pipelines with license plate OCR and barrier access control.',
     stack: 'Python, OpenCV, YOLOv8, EasyOCR, FastAPI',
     ux: 'Sub-80ms Ingestion',
@@ -118,8 +118,8 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '05',
     shortName: 'CIVIC & EDTECH',
     name: 'Civic Tech & EdTech',
-    breadcrumb: '05 — CIVIC TECH · LEGAL AI · ADAPTIVE LEARNING',
-    title: 'Public RTI Generators & Collaborative Learning Hubs',
+    breadcrumb: '05 · CIVIC & ADAPTIVE HUBS',
+    title: 'Public RTI & Learning Platforms',
     description: 'Statutory RTI application synthesis, contextual grievance drafting, and AI readiness hubs.',
     stack: 'Next.js, FastAPI, NLP Orchestration, Vector Search',
     ux: 'Legal Schema Synthesis',
@@ -136,8 +136,8 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '06',
     shortName: 'HACKATHON VICTORS',
     name: 'Hackathon Victors',
-    breadcrumb: '06 — 36-HOUR PRESSURE TESTS · RAPID PIVOTS',
-    title: 'Hackathon Victors & Rapid Crucible Systems',
+    breadcrumb: '06 · RAPID CRUCIBLE PROTOTYPES',
+    title: 'Hackathon Victors & Fast Pivots',
     description: 'Systems designed and hardened under 36-hour hackathon crucibles and rapid architectural pivots.',
     stack: 'Kotlin, TypeScript, React, REST, Supabase',
     ux: 'Rapid Prototype Hardening',
@@ -154,8 +154,8 @@ const CATEGORIES: CategoryDefinition[] = [
     number: '07',
     shortName: 'FOUNDATIONAL SYSTEMS',
     name: 'Foundational Systems',
-    breadcrumb: '07 — OS ARCHITECTURE · DISTRIBUTED KERNELS',
-    title: 'Cloud-Native Micro-Kernels & System Foundation Topologies',
+    breadcrumb: '07 · CLOUD KERNELS & MESH',
+    title: 'Micro-Kernels & System Topologies',
     description: 'Event-sourced service meshes, resilient automated failover protocols, and kernel experiments.',
     stack: 'TypeScript, Go, Docker, Microservices',
     ux: 'Decentralized Heartbeat',
@@ -217,6 +217,15 @@ export const UnifiedProjectSpace: React.FC<UnifiedProjectSpaceProps> = ({ projec
         p.theSystem.technologies.some((t) => t.toLowerCase().includes(q))
     );
   }, [projectsByCategory, activeCategory.id, searchQuery]);
+
+  // Live dynamic system spotlight for the parent card header
+  const highlightedProject = useMemo(() => {
+    return (
+      categoryProjects.find((p) => p.id === hoveredProjectId) ||
+      categoryProjects[activeRevealedCardIndex] ||
+      categoryProjects[0]
+    );
+  }, [categoryProjects, hoveredProjectId, activeRevealedCardIndex]);
 
   // =========================================================================
   // HANDS-FREE AUTOMATIC LIVING SHIFT TIMER
@@ -396,7 +405,7 @@ export const UnifiedProjectSpace: React.FC<UnifiedProjectSpaceProps> = ({ projec
         <div
           onMouseEnter={() => setIsCardHovered(true)}
           onMouseLeave={() => setIsCardHovered(false)}
-          className={`w-full rounded-[32px] sm:rounded-[36px] bg-gradient-to-br ${activeCategory.cardBg} border border-white/15 text-white shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[530px] relative transition-all duration-700 group`}
+          className={`w-full rounded-[32px] sm:rounded-[36px] bg-gradient-to-br ${activeCategory.cardBg} border border-white/15 text-white shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col lg:flex-row h-auto lg:h-[480px] relative transition-all duration-700 group`}
           style={{
             boxShadow: `0 -10px 40px -10px ${activeCategory.accent}30, 0 25px 60px rgba(0,0,0,0.7)`,
           }}
@@ -516,11 +525,11 @@ export const UnifiedProjectSpace: React.FC<UnifiedProjectSpaceProps> = ({ projec
                 }}
                 className="w-full h-full flex flex-col justify-between overflow-hidden"
               >
-                {/* 1. DRAWER HEADER MATCHING REFERENCE SPEC */}
+                {/* 1. AIRY & SPACIOUS DRAWER HEADER */}
                 <div className="pb-3 mb-2 border-b border-white/10 shrink-0">
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <div className="flex items-center justify-between gap-3 mb-1.5">
                     <span
-                      className="px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider"
+                      className="px-3 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider"
                       style={{
                         backgroundColor: `${activeCategory.accent}20`,
                         color: activeCategory.accent,
@@ -538,71 +547,67 @@ export const UnifiedProjectSpace: React.FC<UnifiedProjectSpaceProps> = ({ projec
                     </div>
                   </div>
 
-                  <h3 className="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-white leading-[0.95] mb-1">
-                    {activeCategory.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-300 font-sans line-clamp-1 max-w-4xl">
-                    {activeCategory.description}
-                  </p>
-
-                  {/* FEATURED REPOSITORIES PILL ROW */}
-                  <div className="flex items-center gap-1.5 flex-wrap mt-2.5 mb-1.5">
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-gray-400 mr-1 shrink-0">
-                      FEATURED REPOSITORIES:
-                    </span>
-                    {categoryProjects.map((p, idx) => (
-                      <button
-                        key={p.id}
-                        onClick={() => {
-                          soundManager.playClick();
-                          setActiveRevealedCardIndex(idx);
-                          setHoveredProjectId(p.id);
-                        }}
-                        className={`px-2.5 py-0.5 rounded text-xs font-mono transition-all cursor-pointer ${
-                          activeRevealedCardIndex === idx
-                            ? 'font-bold shadow-sm'
-                            : 'bg-white/5 hover:bg-white/10 text-gray-300'
-                        }`}
-                        style={{
-                          backgroundColor: activeRevealedCardIndex === idx ? activeCategory.accent : undefined,
-                          color: activeRevealedCardIndex === idx ? '#0F0C18' : undefined,
-                        }}
-                      >
-                        {p.name}
-                      </button>
-                    ))}
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <h3 className="font-headline text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white leading-tight">
+                      {activeCategory.title}
+                    </h3>
+                    {/* Tactile Tech Stack Pills */}
+                    <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-gray-400 mr-0.5">
+                        STACK:
+                      </span>
+                      {activeCategory.stack.split(',').map((tech, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wide backdrop-blur-md transition-all duration-200 cursor-default shadow-sm border hover:scale-105 flex items-center"
+                          style={{
+                            backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                            borderColor: `${activeCategory.accent}40`,
+                            color: '#ffffff',
+                          }}
+                        >
+                          <span
+                            className="inline-block w-1.5 h-1.5 rounded-full mr-1.5 shrink-0"
+                            style={{ backgroundColor: activeCategory.accent }}
+                          />
+                          <span>{tech.trim()}</span>
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* METADATA STRIP: STACK / UX / DEPLOY */}
-                  <div className="flex items-center gap-4 text-[10px] font-mono text-gray-400 pt-1 border-t border-white/5">
-                    <div>
-                      <strong className="text-gray-200">STACK: </strong>
-                      <span>{activeCategory.stack}</span>
-                    </div>
-                    <div className="hidden sm:block">
-                      <strong className="text-gray-200">UX: </strong>
-                      <span>{activeCategory.ux}</span>
-                    </div>
-                    <div className="hidden md:block">
-                      <strong className="text-gray-200">DEPLOY: </strong>
-                      <span>{activeCategory.deploy}</span>
-                    </div>
+                  {/* Category Description & Live Spotlight in Parent Card */}
+                  <div className="mt-1 space-y-1">
+                    <p className="text-xs text-gray-300 font-sans line-clamp-1 max-w-3xl">
+                      {activeCategory.description}
+                    </p>
+                    {highlightedProject && (
+                      <div className="flex items-center gap-2 pt-0.5 text-[11px] font-mono overflow-hidden">
+                        <span className="w-1.5 h-1.5 rounded-full shrink-0 animate-pulse" style={{ backgroundColor: activeCategory.accent }} />
+                        <span className="font-bold uppercase font-headline tracking-wider text-white shrink-0">
+                          {highlightedProject.name}:
+                        </span>
+                        <span className="text-gray-300 font-sans truncate">
+                          {highlightedProject.tagline}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* 2. SINGLE HORIZONTAL DECK: SQUARES & RECTANGLES (UNEVEN SIZES) */}
+                {/* 2. COMPACT VISUAL DECK SIZED DIRECTLY TO IMAGE & CARD NAME */}
                 <div
                   ref={innerTrackRef}
-                  className="flex items-stretch gap-3 overflow-x-auto pb-1.5 scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] flex-1"
+                  className="flex items-center gap-4 overflow-x-auto py-2 scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] my-auto"
                 >
                   {categoryProjects.map((project, pIdx) => {
                     const isHovered = hoveredProjectId === project.id;
                     const isAutoRevealed = activeRevealedCardIndex === pIdx && !isCardHovered;
                     const isHighlighted = isHovered || isAutoRevealed;
 
-                    // Alternating Square & Rectangle combo
+                    // Compact Square & Rectangle combo sized strictly to Image & Name
                     const isRectangle = pIdx % 2 === 0;
-                    const cardWidthClass = isRectangle ? 'w-[320px] sm:w-[360px] md:w-[390px]' : 'w-[210px] sm:w-[240px] md:w-[260px]';
+                    const cardWidthClass = isRectangle ? 'w-[260px] sm:w-[280px] md:w-[300px]' : 'w-[190px] sm:w-[210px] md:w-[220px]';
                     const photoUrl = RELATABLE_PHOTOS[project.category] || RELATABLE_PHOTOS.default;
 
                     return (
@@ -610,143 +615,60 @@ export const UnifiedProjectSpace: React.FC<UnifiedProjectSpaceProps> = ({ projec
                         key={project.id}
                         onMouseEnter={() => setHoveredProjectId(project.id)}
                         onMouseLeave={() => setHoveredProjectId(null)}
-                        className={`${cardWidthClass} shrink-0 rounded-2xl p-3 border-2 transition-all duration-300 flex flex-col justify-between group/card shadow-lg cursor-pointer`}
+                        onClick={() => {
+                          soundManager.playInspect();
+                          onSelectProject(project);
+                        }}
+                        className={`${cardWidthClass} shrink-0 rounded-2xl p-2.5 border transition-all duration-300 flex flex-col group/card shadow-lg cursor-pointer hover:scale-[1.03]`}
                         style={{
                           backgroundColor: activeCategory.innerCardBg,
                           borderColor: isHighlighted ? activeCategory.accent : 'rgba(255, 255, 255, 0.1)',
-                          boxShadow: isHighlighted ? `0 0 25px -5px ${activeCategory.accent}40` : undefined,
+                          boxShadow: isHighlighted ? `0 0 25px -4px ${activeCategory.accent}50` : undefined,
                         }}
                       >
-                        <div>
-                          {/* Card Top Title Bar */}
-                          <div className="flex items-center justify-between pb-1 mb-1.5 border-b border-white/10 text-[10px] font-mono">
-                            <div className="flex items-center gap-1">
-                              <span
-                                className="w-1.5 h-1.5 rounded-full"
-                                style={{
-                                  backgroundColor: isHighlighted ? activeCategory.accent : '#10B981',
-                                }}
-                              />
-                              <span className="font-bold text-gray-300 uppercase">
-                                SYS // {project.id.toUpperCase()}
-                              </span>
-                            </div>
-                            <span
-                              className="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold border"
-                              style={{
-                                backgroundColor: `${activeCategory.accent}20`,
-                                color: activeCategory.accent,
-                                borderColor: `${activeCategory.accent}30`,
-                              }}
-                            >
-                              {project.currentStage.split(' ')[0]}
-                            </span>
-                          </div>
+                        {/* Visual Image Frame */}
+                        <div className="w-full h-24 sm:h-28 rounded-xl overflow-hidden relative bg-[#090710] flex items-center justify-center group/art">
+                          <img
+                            src={photoUrl}
+                            alt={project.name}
+                            className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+                              isHighlighted ? 'opacity-75 scale-105' : 'opacity-45'
+                            }`}
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-                          {/* Visual Frame */}
-                          <div
-                            onClick={() => {
-                              soundManager.playInspect();
-                              onSelectProject(project);
-                            }}
-                            className="w-full h-22 sm:h-24 rounded-lg overflow-hidden relative bg-[#090710] mb-2 flex items-center justify-center group/art"
-                          >
-                            <img
-                              src={photoUrl}
-                              alt={project.name}
-                              className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
-                                isHighlighted ? 'opacity-70 scale-105' : 'opacity-40'
-                              }`}
-                              loading="lazy"
+                          <div className="relative z-10 w-12 h-12 flex items-center justify-center">
+                            <CardArtwork
+                              type={project.cardArtworkType}
+                              name={project.name}
+                              className="w-full h-full"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-
-                            <div className="relative z-10 w-12 h-12 flex items-center justify-center">
-                              <CardArtwork
-                                type={project.cardArtworkType}
-                                name={project.name}
-                                className="w-full h-full"
-                              />
-                            </div>
-
-                            <div className="absolute top-1.5 left-1.5 z-20">
-                              <span className="px-1.5 py-0.5 rounded text-[8px] font-mono font-bold bg-black/80 text-white border border-white/20">
-                                {isRectangle ? 'RECT' : 'SQUARE'}
-                              </span>
-                            </div>
-
-                            <div
-                              className={`absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-200 shadow z-20 ${
-                                isHighlighted ? 'opacity-100 scale-105' : 'opacity-0'
-                              }`}
-                              style={{
-                                backgroundColor: activeCategory.accent,
-                                color: '#0F0C18',
-                              }}
-                            >
-                              <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-                            </div>
                           </div>
 
-                          {/* Title & Tagline */}
+                          {/* Quick Expand Button on Image */}
                           <div
-                            className="text-[8px] font-mono font-bold uppercase tracking-wider"
-                            style={{ color: activeCategory.accent }}
-                          >
-                            {project.domain.split(' ')[0]}
-                          </div>
-                          <h4
-                            onClick={() => {
-                              soundManager.playInspect();
-                              onSelectProject(project);
-                            }}
-                            className="font-headline text-base font-bold uppercase tracking-tight text-white transition-colors leading-tight truncate mb-0.5"
-                          >
-                            {project.name}
-                          </h4>
-                          <p className="text-[11px] font-mono text-gray-400 line-clamp-1 mb-1.5">
-                            {project.tagline}
-                          </p>
-
-                          {/* Revealed Content Snippet */}
-                          {isHighlighted && (
-                            <div
-                              className="p-1.5 rounded border-l-2 text-[10px] font-mono italic text-gray-200 line-clamp-1"
-                              style={{
-                                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                borderLeftColor: activeCategory.accent,
-                              }}
-                            >
-                              &quot;{project.inceptionPrompt}&quot;
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Card Bottom Strip */}
-                        <div className="pt-1.5 mt-1 border-t border-white/10 flex items-center justify-between text-[10px] font-mono">
-                          <div className="flex items-center gap-1.5 text-gray-400">
-                            <span className="text-amber-400 font-bold flex items-center gap-0.5">
-                              <Star className="w-2.5 h-2.5 fill-current" />
-                              {project.stars}
-                            </span>
-                            <span>·</span>
-                            <span>{project.gitJourney.lastCommitHash}</span>
-                          </div>
-
-                          <button
-                            onClick={() => {
-                              soundManager.playInspect();
-                              onSelectProject(project);
-                            }}
-                            className="px-2.5 py-1 rounded-full font-headline uppercase font-bold text-[9px] tracking-wider transition-all inline-flex items-center gap-1 cursor-pointer hover:scale-105"
+                            className={`absolute bottom-2 right-2 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-200 shadow z-20 ${
+                              isHighlighted ? 'opacity-100 scale-105' : 'opacity-0'
+                            }`}
                             style={{
-                              backgroundColor: isHighlighted ? activeCategory.accent : '#ffffff',
+                              backgroundColor: activeCategory.accent,
                               color: '#0F0C18',
                             }}
                           >
-                            <span>Inspect</span>
-                            <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
-                          </button>
+                            <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                          </div>
+                        </div>
+
+                        {/* Inner Card Name Sized Directly Below Image */}
+                        <div className="pt-2 px-1 flex items-center justify-between">
+                          <h4 className="font-headline text-base sm:text-lg font-bold uppercase tracking-tight text-white group-hover/card:text-[#D8FF63] transition-colors leading-tight truncate">
+                            {project.name}
+                          </h4>
+                          <div className="flex items-center gap-1 text-[11px] font-mono text-gray-400 shrink-0 ml-2">
+                            <Star className="w-3 h-3 text-amber-400 fill-current" />
+                            <span>{project.stars}</span>
+                          </div>
                         </div>
                       </div>
                     );
@@ -762,9 +684,7 @@ export const UnifiedProjectSpace: React.FC<UnifiedProjectSpaceProps> = ({ projec
                   <div className="text-gray-400 hidden sm:flex items-center gap-1.5">
                     <Activity className={`w-3 h-3 ${isCardHovered ? 'text-amber-400' : 'text-[#10B981] animate-pulse'}`} />
                     <span>
-                      {isCardHovered
-                        ? 'Cursor inside card boundary (paused) — leave boundary to resume shift'
-                        : 'Hands-free auto-shift active · Hover card boundary to pause'}
+                      {isCardHovered ? 'Paused on hover' : 'Auto-shift live'}
                     </span>
                   </div>
                 </div>

@@ -7,6 +7,14 @@ import { TiltCard } from './TiltCard';
 import { soundManager } from '../utils/sound';
 
 export const BentoStats: React.FC = () => {
+  // Asymmetric distorted offsets for tactile brutalist vibe
+  const distortedTransforms = [
+    'transform -rotate-1.5 sm:-translate-y-2 hover:rotate-0 hover:scale-[1.03] transition-all duration-300',
+    'transform rotate-2 sm:translate-y-3 hover:rotate-0 hover:scale-[1.03] transition-all duration-300',
+    'transform -rotate-2 sm:-translate-y-1 hover:rotate-0 hover:scale-[1.03] transition-all duration-300',
+    'transform rotate-1.5 sm:translate-y-2 hover:rotate-0 hover:scale-[1.03] transition-all duration-300',
+  ];
+
   return (
     <section id="metrics" className="py-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
@@ -26,12 +34,12 @@ export const BentoStats: React.FC = () => {
               Archive Metrics & Velocity
             </h2>
           </div>
-          <p className="text-sm font-mono text-gray-600 dark:text-gray-400 max-w-sm">
-            Quantitative telemetry behind 12+ software projects engineered through hackathons, research explorations, and production deployments.
+          <p className="text-sm font-mono text-gray-500 dark:text-gray-400 max-w-xs">
+            Quantitative telemetry across 28 engineering systems.
           </p>
         </motion.div>
 
-        {/* 4-Card Bento Grid with Staggered Entrance and 3D Tilt */}
+        {/* 4-Card Bento Grid in Playful Distorted Manner */}
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -43,7 +51,7 @@ export const BentoStats: React.FC = () => {
               transition: { staggerChildren: 0.12 },
             },
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-5 pt-3 pb-6"
         >
           {SYSTEM_STATS.map((stat, idx) => {
             const isLime = stat.variant === 'lime';
@@ -57,18 +65,19 @@ export const BentoStats: React.FC = () => {
                   hidden: { opacity: 0, y: 35 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
                 }}
+                className={distortedTransforms[idx % distortedTransforms.length]}
               >
                 <TiltCard
                   maxTilt={8}
                   cursorText="METRICS"
-                  className={`rounded-flst-xl p-7 flex flex-col justify-between border min-h-[220px] transition-shadow duration-300 ${
+                  className={`rounded-flst-xl p-7 flex flex-col justify-between border min-h-[220px] shadow-xl transition-shadow duration-300 ${
                     isLime
-                      ? 'bg-[#D8FF63] text-[#191818] border-[#B0DD1B] shadow-lg shadow-[#D8FF63]/20 hover:shadow-xl'
+                      ? 'bg-[#D8FF63] text-[#191818] border-[#B0DD1B] shadow-lg shadow-[#D8FF63]/20 hover:shadow-2xl'
                       : isPurple
-                      ? 'bg-[#8355F7] text-white border-[#6D28D9] shadow-lg shadow-[#8355F7]/25 hover:shadow-xl'
+                      ? 'bg-[#8355F7] text-white border-[#6D28D9] shadow-lg shadow-[#8355F7]/25 hover:shadow-2xl'
                       : isDark
-                      ? 'bg-[#191818] text-white border-white/10 shadow-md hover:shadow-lg'
-                      : 'bg-white dark:bg-[#1E1D1D] text-[#191818] dark:text-white border-black/10 dark:border-white/10 shadow-sm hover:shadow-md'
+                      ? 'bg-[#191818] text-white border-white/10 shadow-md hover:shadow-xl'
+                      : 'bg-white dark:bg-[#1E1D1D] text-[#191818] dark:text-white border-black/10 dark:border-white/10 shadow-sm hover:shadow-lg'
                   }`}
                 >
                   {/* Top Icon */}

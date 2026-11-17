@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import { soundManager } from '../utils/sound';
 
@@ -36,20 +36,23 @@ export const ScrollProgressBeacon: React.FC = () => {
         />
       </div>
 
-      {/* Floating FLST "BACK TO TOP >" Action Tag */}
-      {visible && (
-        <motion.button
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 20 }}
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-6 z-50 px-3.5 py-2 rounded-full bg-[#191818]/90 dark:bg-white/95 text-white dark:text-[#191818] font-mono text-[11px] font-bold uppercase tracking-wider backdrop-blur-md shadow-2xl border border-white/20 dark:border-black/20 hover:scale-108 transition-all flex items-center gap-1.5 cursor-pointer group"
-          title="Back to top"
-        >
-          <span>BACK TO TOP</span>
-          <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
-        </motion.button>
-      )}
+      {/* Floating FLST "BACK TO TOP" Action Tag cleanly stacked ABOVE the Music Player */}
+      <AnimatePresence>
+        {visible && (
+          <motion.button
+            initial={{ opacity: 0, y: 15, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 15, scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+            onClick={scrollToTop}
+            className="fixed bottom-20 sm:bottom-22 right-4 sm:right-6 z-50 px-3.5 py-1.5 rounded-full bg-[#191818]/90 dark:bg-white/95 text-white dark:text-[#191818] font-mono text-[11px] font-bold uppercase tracking-wider backdrop-blur-md shadow-2xl border border-white/20 dark:border-black/20 hover:scale-105 transition-all flex items-center gap-1.5 cursor-pointer group"
+            title="Back to top"
+          >
+            <span>BACK TO TOP</span>
+            <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </>
   );
 };

@@ -13,12 +13,14 @@ import { CustomCursor } from './components/CustomCursor';
 import { AmbientBackground } from './components/AmbientBackground';
 import { ScrollProgressBeacon } from './components/ScrollProgressBeacon';
 import { AmbientMusicPlayer } from './components/AmbientMusicPlayer';
+import { CinematicPreloader } from './components/CinematicPreloader';
 import { PROJECTS, Project } from './data/projects';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [loading, setLoading] = useState(true);
 
   // Track active section for navbar
   useEffect(() => {
@@ -66,6 +68,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#F3F3F3] dark:bg-[#141414] text-[#191818] dark:text-[#F3F3F3] selection:bg-[#D8FF63] selection:text-[#191818] transition-colors duration-300 relative">
+      {/* Cinematic Falling Words & Zoom-Through Preloader */}
+      {loading && <CinematicPreloader onComplete={() => setLoading(false)} />}
+
       {/* Interactive Fluid Cursor Follower */}
       <CustomCursor />
 

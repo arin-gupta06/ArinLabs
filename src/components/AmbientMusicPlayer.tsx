@@ -42,7 +42,7 @@ export const AmbientMusicPlayer: React.FC = () => {
   return (
     <aside
       aria-label="Continuous pleasant background music player"
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-2 select-none"
+      className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 select-none"
     >
       <div
         className={`rounded-full border backdrop-blur-md transition-all duration-300 shadow-2xl flex items-center p-1.5 ${

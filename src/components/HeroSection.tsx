@@ -13,6 +13,7 @@ import {
 import { Project } from '../data/projects';
 import { CardArtwork } from './CardArtwork';
 import { InflatedStar3D, VoxelCoin3D } from './Floating3DAssets';
+import { GitHubActivityMatrix } from './GitHubActivityMatrix';
 import { soundManager } from '../utils/sound';
 
 interface HeroSectionProps {
@@ -69,52 +70,57 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const fannedCards = [
     {
       project: cbct,
-      baseRotate: -12,
-      baseY: 22,
+      baseRotate: -15,
+      baseSkew: -2.5,
+      baseY: 28,
       accentBorder: 'border border-white/10 dark:border-white/15',
       badgeBg: 'bg-[#191818] text-white border border-white/20',
       badgeIcon: Compass,
-      glowColor: 'rgba(56, 189, 248, 0.35)',
+      glowColor: 'rgba(56, 189, 248, 0.4)',
       tag: '3D AST'
     },
     {
       project: mimir,
-      baseRotate: -6,
-      baseY: 8,
+      baseRotate: 5,
+      baseSkew: 2,
+      baseY: -6,
       accentBorder: 'border-2 border-[#8355F7] shadow-[0_12px_30px_rgba(131,85,247,0.35)]',
       badgeBg: 'bg-[#8355F7] text-white',
       badgeIcon: Activity,
-      glowColor: 'rgba(131, 85, 247, 0.45)',
+      glowColor: 'rgba(131, 85, 247, 0.5)',
       tag: 'AI ENGINE'
     },
     {
       project: repolens,
-      baseRotate: 1,
-      baseY: 0,
+      baseRotate: -7,
+      baseSkew: -1.5,
+      baseY: 14,
       accentBorder: 'border-2 border-white/25 dark:border-white/30 shadow-[0_15px_35px_rgba(0,0,0,0.6)]',
       badgeBg: 'bg-[#191818] text-[#D8FF63] border border-[#D8FF63]/30',
       badgeIcon: Code2,
-      glowColor: 'rgba(216, 255, 99, 0.4)',
+      glowColor: 'rgba(216, 255, 99, 0.45)',
       tag: 'FLAGSHIP'
     },
     {
       project: algofight,
-      baseRotate: 7,
-      baseY: 10,
+      baseRotate: 12,
+      baseSkew: 2.5,
+      baseY: -10,
       accentBorder: 'border-2 border-[#D8FF63] shadow-[0_12px_30px_rgba(216,255,99,0.35)]',
       badgeBg: 'bg-[#D8FF63] text-[#191818]',
       badgeIcon: Swords,
-      glowColor: 'rgba(216, 255, 99, 0.45)',
+      glowColor: 'rgba(216, 255, 99, 0.5)',
       tag: 'CRUCIBLE'
     },
     {
       project: campusgate,
-      baseRotate: 13,
-      baseY: 26,
+      baseRotate: -9,
+      baseSkew: -2,
+      baseY: 34,
       accentBorder: 'border border-white/10 dark:border-white/15',
       badgeBg: 'bg-[#191818] text-white border border-white/20',
       badgeIcon: Scan,
-      glowColor: 'rgba(245, 158, 11, 0.35)',
+      glowColor: 'rgba(245, 158, 11, 0.4)',
       tag: 'EDGE CV'
     },
   ];
@@ -189,8 +195,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           {/* Subtitle Description */}
-          <p className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-sans font-normal leading-relaxed">
-            A dynamic engineering space documenting 28 systems: from raw inception and 36-hour hackathon crucibles to production-hardened platforms.
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-xl mx-auto font-normal leading-relaxed">
+            An engineering archive documenting 28 discrete systems from genesis to scale.
           </p>
 
           {/* =============================================================== */}
@@ -232,8 +238,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* ================================================================= */}
-        {/* COMPACT & DYNAMIC LIVING HERO CARDS ARC (FLST SLEEK SCALE)        */}
-        {/* Scaled down, continuous living breathing wave animation          */}
+        {/* MASTER HOME SHOWCASE: GITHUB ACTIVITY MATRIX + DISTORTED CARDS    */}
+        {/* Cards adjust themselves around the GitHub element in a distorted vibe */}
         {/* ================================================================= */}
         <motion.div
           style={{
@@ -243,108 +249,447 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transformStyle: 'preserve-3d',
             perspective: 1000,
           }}
-          className="w-full mt-8 sm:mt-12 pt-2 pb-0 relative overflow-visible flex items-end justify-center min-h-[260px] sm:min-h-[310px] md:min-h-[340px]"
+          className="w-full mt-8 sm:mt-12 relative overflow-visible flex flex-col items-center justify-center"
         >
-          {/* Horizontal Fanned Cards Container with sleek tighter overlap */}
-          <div className="relative w-full max-w-5xl mx-auto flex items-end justify-center -space-x-8 sm:-space-x-12 md:-space-x-14 px-4">
-            {fannedCards.map(({ project, baseRotate, baseY, accentBorder, badgeBg, badgeIcon: BadgeIcon, glowColor, tag }, index) => {
-              const isHovered = hoveredCardId === project.id;
-
-              return (
-                <motion.div
-                  key={project.id}
-                  onMouseEnter={() => {
-                    soundManager.playClick();
-                    setHoveredCardId(project.id);
-                  }}
-                  onMouseLeave={() => setHoveredCardId(null)}
-                  onClick={() => {
-                    soundManager.playClick();
-                    onSelectProject(project);
-                  }}
-                  // Living continuous wave floating animation when not hovered
-                  animate={
-                    isHovered
-                      ? {
-                          rotate: 0,
-                          y: -28,
-                          scale: 1.12,
-                          zIndex: 60,
-                        }
-                      : {
-                          rotate: [baseRotate - 1.2, baseRotate + 1.2, baseRotate - 1.2],
-                          y: [baseY, baseY - 8, baseY],
-                          scale: 1,
-                          zIndex: index + 10,
-                        }
-                  }
-                  transition={
-                    isHovered
-                      ? { type: 'spring', stiffness: 350, damping: 20 }
-                      : {
-                          rotate: { duration: 4.5 + index * 0.4, repeat: Infinity, ease: 'easeInOut' },
-                          y: { duration: 3.5 + index * 0.3, repeat: Infinity, ease: 'easeInOut' },
-                        }
-                  }
-                  // Compact sleek trading-card scale: w-[160px] to w-[215px], h-[225px] to h-[290px]
-                  className={`relative w-[155px] sm:w-[185px] md:w-[210px] lg:w-[220px] h-[225px] sm:h-[265px] md:h-[290px] shrink-0 rounded-[22px] sm:rounded-[28px] p-3 sm:p-4 bg-[#0C0E14] text-white ${accentBorder} cursor-pointer group shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between`}
-                  style={{
-                    boxShadow: isHovered
-                      ? `0 25px 50px -10px ${glowColor}, 0 0 35px ${glowColor}`
-                      : '0 15px 30px rgba(0,0,0,0.45)',
-                  }}
-                >
-                  {/* Subtle Light Glint Sweeping Across Border */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
-
-                  {/* Top Header Inside Card: Icon Badge + Project Tag */}
-                  <div className="flex items-center justify-between z-20">
-                    {/* Compact Iconic Badge */}
-                    <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center shadow-md font-bold text-xs ${badgeBg}`}>
-                      <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+          {/* DESKTOP SHOWCASE (lg:flex): Left Flank + Center (Top Card + GitHub Matrix) + Right Flank */}
+          <div className="hidden lg:flex items-center justify-center gap-4 xl:gap-8 w-full max-w-7xl px-2">
+            {/* Left Flank: Distorted Cards 1 & 2 */}
+            <div className="flex flex-col items-center -space-y-12 shrink-0 z-20">
+              {(() => {
+                const card = fannedCards[0];
+                const isHovered = hoveredCardId === card.project.id;
+                const BadgeIcon = card.badgeIcon;
+                return (
+                  <motion.div
+                    key={card.project.id}
+                    onMouseEnter={() => {
+                      soundManager.playClick();
+                      setHoveredCardId(card.project.id);
+                    }}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onClick={() => {
+                      soundManager.playClick();
+                      onSelectProject(card.project);
+                    }}
+                    animate={
+                      isHovered
+                        ? { rotate: 0, skewX: 0, y: -24, scale: 1.12, zIndex: 60 }
+                        : {
+                            rotate: [card.baseRotate - 1.5, card.baseRotate + 2, card.baseRotate - 1.5],
+                            skewX: [card.baseSkew - 0.5, card.baseSkew + 0.5, card.baseSkew - 0.5],
+                            y: [card.baseY, card.baseY - 10, card.baseY],
+                            scale: 1,
+                            zIndex: 10,
+                          }
+                    }
+                    transition={
+                      isHovered
+                        ? { type: 'spring', stiffness: 400, damping: 22 }
+                        : {
+                            rotate: { duration: 4.2, repeat: Infinity, ease: 'easeInOut' },
+                            skewX: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
+                            y: { duration: 3.4, repeat: Infinity, ease: 'easeInOut' },
+                          }
+                    }
+                    className={`relative w-[185px] xl:w-[205px] h-[255px] xl:h-[275px] shrink-0 rounded-[26px] p-3.5 bg-[#0C0E14] text-white ${card.accentBorder} cursor-pointer group shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between`}
+                    style={{
+                      boxShadow: isHovered
+                        ? `0 25px 50px -10px ${card.glowColor}, 0 0 35px ${card.glowColor}`
+                        : '0 15px 30px rgba(0,0,0,0.5)',
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+                    <div className="flex items-center justify-between z-20">
+                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center shadow-md font-bold text-xs ${card.badgeBg}`}>
+                        <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/10 text-white backdrop-blur-md uppercase tracking-wider">
+                        {card.tag}
+                      </span>
                     </div>
-
-                    {/* Tag pill */}
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/10 text-white backdrop-blur-md uppercase tracking-wider">
-                      {tag}
-                    </span>
-                  </div>
-
-                  {/* Compact Card Center Artwork Visual (Animated) */}
-                  <div className="relative my-auto w-full h-[115px] sm:h-[135px] md:h-[150px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
-                    <CardArtwork
-                      type={project.cardArtworkType}
-                      name={project.name}
-                      className="w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out"
-                    />
-
-                    {/* Hover Glow Light Beam */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
-
-                    {/* Quick Expand Arrow Pill */}
-                    <div className="absolute bottom-2 right-2 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#D8FF63] text-[#191818] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110">
-                      <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                    <div className="relative my-auto w-full h-[120px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
+                      <CardArtwork type={card.project.cardArtworkType} name={card.project.name} className="w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                      <div className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-[#D8FF63] text-[#191818] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110">
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                      </div>
                     </div>
-                  </div>
+                    <div className="z-20 pt-1.5 border-t border-white/10">
+                      <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
+                        {card.project.domain.split(' ')[0]}
+                      </div>
+                      <div className="font-headline text-base font-bold uppercase tracking-tight text-white group-hover:text-[#D8FF63] transition-colors truncate">
+                        {card.project.name}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })()}
 
-                  {/* Card Footer: Name & Domain */}
-                  <div className="z-20 pt-1.5 border-t border-white/10">
-                    <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
-                      {project.domain.split(' ')[0]}
+              {(() => {
+                const card = fannedCards[1];
+                const isHovered = hoveredCardId === card.project.id;
+                const BadgeIcon = card.badgeIcon;
+                return (
+                  <motion.div
+                    key={card.project.id}
+                    onMouseEnter={() => {
+                      soundManager.playClick();
+                      setHoveredCardId(card.project.id);
+                    }}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onClick={() => {
+                      soundManager.playClick();
+                      onSelectProject(card.project);
+                    }}
+                    animate={
+                      isHovered
+                        ? { rotate: 0, skewX: 0, y: -24, scale: 1.12, zIndex: 60 }
+                        : {
+                            rotate: [card.baseRotate - 1.5, card.baseRotate + 2, card.baseRotate - 1.5],
+                            skewX: [card.baseSkew - 0.5, card.baseSkew + 0.5, card.baseSkew - 0.5],
+                            y: [card.baseY, card.baseY - 10, card.baseY],
+                            scale: 1,
+                            zIndex: 11,
+                          }
+                    }
+                    transition={
+                      isHovered
+                        ? { type: 'spring', stiffness: 400, damping: 22 }
+                        : {
+                            rotate: { duration: 4.6, repeat: Infinity, ease: 'easeInOut' },
+                            skewX: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
+                            y: { duration: 3.7, repeat: Infinity, ease: 'easeInOut' },
+                          }
+                    }
+                    className={`relative w-[185px] xl:w-[205px] h-[255px] xl:h-[275px] shrink-0 rounded-[26px] p-3.5 bg-[#0C0E14] text-white ${card.accentBorder} cursor-pointer group shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between`}
+                    style={{
+                      boxShadow: isHovered
+                        ? `0 25px 50px -10px ${card.glowColor}, 0 0 35px ${card.glowColor}`
+                        : '0 15px 30px rgba(0,0,0,0.5)',
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+                    <div className="flex items-center justify-between z-20">
+                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center shadow-md font-bold text-xs ${card.badgeBg}`}>
+                        <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/10 text-white backdrop-blur-md uppercase tracking-wider">
+                        {card.tag}
+                      </span>
                     </div>
-                    <div className="font-headline text-base sm:text-lg md:text-xl font-bold uppercase tracking-tight text-white group-hover:text-[#D8FF63] transition-colors truncate">
-                      {project.name}
+                    <div className="relative my-auto w-full h-[120px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
+                      <CardArtwork type={card.project.cardArtworkType} name={card.project.name} className="w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                      <div className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-[#D8FF63] text-[#191818] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110">
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+                    <div className="z-20 pt-1.5 border-t border-white/10">
+                      <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
+                        {card.project.domain.split(' ')[0]}
+                      </div>
+                      <div className="font-headline text-base font-bold uppercase tracking-tight text-white group-hover:text-[#D8FF63] transition-colors truncate">
+                        {card.project.name}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })()}
+            </div>
+
+            {/* Center Showcase: Flagship Card (Tilted -4°) hovering directly above GitHub Activity Matrix */}
+            <div className="relative flex-1 max-w-[820px] flex flex-col items-center z-10">
+              {/* Flagship Card Peeking & Floating Above Center */}
+              <div className="-mb-8 z-30">
+                {(() => {
+                  const card = fannedCards[2];
+                  const isHovered = hoveredCardId === card.project.id;
+                  const BadgeIcon = card.badgeIcon;
+                  return (
+                    <motion.div
+                      key={card.project.id}
+                      onMouseEnter={() => {
+                        soundManager.playClick();
+                        setHoveredCardId(card.project.id);
+                      }}
+                      onMouseLeave={() => setHoveredCardId(null)}
+                      onClick={() => {
+                        soundManager.playClick();
+                        onSelectProject(card.project);
+                      }}
+                      animate={
+                        isHovered
+                          ? { rotate: 0, skewX: 0, y: -20, scale: 1.14, zIndex: 60 }
+                          : {
+                              rotate: [card.baseRotate - 1.5, card.baseRotate + 1.5, card.baseRotate - 1.5],
+                              skewX: [card.baseSkew - 0.5, card.baseSkew + 0.5, card.baseSkew - 0.5],
+                              y: [card.baseY - 14, card.baseY - 22, card.baseY - 14],
+                              scale: 1,
+                              zIndex: 30,
+                            }
+                      }
+                      transition={
+                        isHovered
+                          ? { type: 'spring', stiffness: 400, damping: 22 }
+                          : {
+                              rotate: { duration: 5.0, repeat: Infinity, ease: 'easeInOut' },
+                              skewX: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
+                              y: { duration: 3.8, repeat: Infinity, ease: 'easeInOut' },
+                            }
+                      }
+                      className={`relative w-[185px] xl:w-[210px] h-[255px] xl:h-[275px] shrink-0 rounded-[26px] p-3.5 bg-[#0C0E14] text-white ${card.accentBorder} cursor-pointer group shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between`}
+                      style={{
+                        boxShadow: isHovered
+                          ? `0 25px 50px -10px ${card.glowColor}, 0 0 35px ${card.glowColor}`
+                          : '0 20px 40px rgba(0,0,0,0.6)',
+                      }}
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+                      <div className="flex items-center justify-between z-20">
+                        <div className={`w-7 h-7 rounded-xl flex items-center justify-center shadow-md font-bold text-xs ${card.badgeBg}`}>
+                          <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+                        </div>
+                        <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#D8FF63]/20 text-[#D8FF63] border border-[#D8FF63]/40 uppercase tracking-wider">
+                          {card.tag}
+                        </span>
+                      </div>
+                      <div className="relative my-auto w-full h-[120px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
+                        <CardArtwork type={card.project.cardArtworkType} name={card.project.name} className="w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                        <div className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-[#D8FF63] text-[#191818] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110">
+                          <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                        </div>
+                      </div>
+                      <div className="z-20 pt-1.5 border-t border-white/10">
+                        <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
+                          {card.project.domain.split(' ')[0]}
+                        </div>
+                        <div className="font-headline text-base font-bold uppercase tracking-tight text-white group-hover:text-[#D8FF63] transition-colors truncate">
+                          {card.project.name}
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })()}
+              </div>
+
+              {/* Central GitHub Activity Matrix */}
+              <GitHubActivityMatrix className="w-full shadow-2xl relative z-10" />
+            </div>
+
+            {/* Right Flank: Distorted Cards 3 & 4 */}
+            <div className="flex flex-col items-center -space-y-12 shrink-0 z-20">
+              {(() => {
+                const card = fannedCards[3];
+                const isHovered = hoveredCardId === card.project.id;
+                const BadgeIcon = card.badgeIcon;
+                return (
+                  <motion.div
+                    key={card.project.id}
+                    onMouseEnter={() => {
+                      soundManager.playClick();
+                      setHoveredCardId(card.project.id);
+                    }}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onClick={() => {
+                      soundManager.playClick();
+                      onSelectProject(card.project);
+                    }}
+                    animate={
+                      isHovered
+                        ? { rotate: 0, skewX: 0, y: -24, scale: 1.12, zIndex: 60 }
+                        : {
+                            rotate: [card.baseRotate - 1.5, card.baseRotate + 2, card.baseRotate - 1.5],
+                            skewX: [card.baseSkew - 0.5, card.baseSkew + 0.5, card.baseSkew - 0.5],
+                            y: [card.baseY, card.baseY - 10, card.baseY],
+                            scale: 1,
+                            zIndex: 10,
+                          }
+                    }
+                    transition={
+                      isHovered
+                        ? { type: 'spring', stiffness: 400, damping: 22 }
+                        : {
+                            rotate: { duration: 4.4, repeat: Infinity, ease: 'easeInOut' },
+                            skewX: { duration: 5.0, repeat: Infinity, ease: 'easeInOut' },
+                            y: { duration: 3.5, repeat: Infinity, ease: 'easeInOut' },
+                          }
+                    }
+                    className={`relative w-[185px] xl:w-[205px] h-[255px] xl:h-[275px] shrink-0 rounded-[26px] p-3.5 bg-[#0C0E14] text-white ${card.accentBorder} cursor-pointer group shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between`}
+                    style={{
+                      boxShadow: isHovered
+                        ? `0 25px 50px -10px ${card.glowColor}, 0 0 35px ${card.glowColor}`
+                        : '0 15px 30px rgba(0,0,0,0.5)',
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+                    <div className="flex items-center justify-between z-20">
+                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center shadow-md font-bold text-xs ${card.badgeBg}`}>
+                        <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/10 text-white backdrop-blur-md uppercase tracking-wider">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <div className="relative my-auto w-full h-[120px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
+                      <CardArtwork type={card.project.cardArtworkType} name={card.project.name} className="w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                      <div className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-[#D8FF63] text-[#191818] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110">
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                      </div>
+                    </div>
+                    <div className="z-20 pt-1.5 border-t border-white/10">
+                      <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
+                        {card.project.domain.split(' ')[0]}
+                      </div>
+                      <div className="font-headline text-base font-bold uppercase tracking-tight text-white group-hover:text-[#D8FF63] transition-colors truncate">
+                        {card.project.name}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })()}
+
+              {(() => {
+                const card = fannedCards[4];
+                const isHovered = hoveredCardId === card.project.id;
+                const BadgeIcon = card.badgeIcon;
+                return (
+                  <motion.div
+                    key={card.project.id}
+                    onMouseEnter={() => {
+                      soundManager.playClick();
+                      setHoveredCardId(card.project.id);
+                    }}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onClick={() => {
+                      soundManager.playClick();
+                      onSelectProject(card.project);
+                    }}
+                    animate={
+                      isHovered
+                        ? { rotate: 0, skewX: 0, y: -24, scale: 1.12, zIndex: 60 }
+                        : {
+                            rotate: [card.baseRotate - 1.5, card.baseRotate + 2, card.baseRotate - 1.5],
+                            skewX: [card.baseSkew - 0.5, card.baseSkew + 0.5, card.baseSkew - 0.5],
+                            y: [card.baseY, card.baseY - 10, card.baseY],
+                            scale: 1,
+                            zIndex: 11,
+                          }
+                    }
+                    transition={
+                      isHovered
+                        ? { type: 'spring', stiffness: 400, damping: 22 }
+                        : {
+                            rotate: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
+                            skewX: { duration: 5.4, repeat: Infinity, ease: 'easeInOut' },
+                            y: { duration: 3.6, repeat: Infinity, ease: 'easeInOut' },
+                          }
+                    }
+                    className={`relative w-[185px] xl:w-[205px] h-[255px] xl:h-[275px] shrink-0 rounded-[26px] p-3.5 bg-[#0C0E14] text-white ${card.accentBorder} cursor-pointer group shadow-2xl transition-shadow duration-300 overflow-hidden flex flex-col justify-between`}
+                    style={{
+                      boxShadow: isHovered
+                        ? `0 25px 50px -10px ${card.glowColor}, 0 0 35px ${card.glowColor}`
+                        : '0 15px 30px rgba(0,0,0,0.5)',
+                    }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 pointer-events-none" />
+                    <div className="flex items-center justify-between z-20">
+                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center shadow-md font-bold text-xs ${card.badgeBg}`}>
+                        <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/10 text-white backdrop-blur-md uppercase tracking-wider">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <div className="relative my-auto w-full h-[120px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
+                      <CardArtwork type={card.project.cardArtworkType} name={card.project.name} className="w-full h-full group-hover:scale-110 transition-transform duration-500 ease-out" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity" />
+                      <div className="absolute bottom-2 right-2 w-6 h-6 rounded-full bg-[#D8FF63] text-[#191818] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-md group-hover:scale-110">
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                      </div>
+                    </div>
+                    <div className="z-20 pt-1.5 border-t border-white/10">
+                      <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
+                        {card.project.domain.split(' ')[0]}
+                      </div>
+                      <div className="font-headline text-base font-bold uppercase tracking-tight text-white group-hover:text-[#D8FF63] transition-colors truncate">
+                        {card.project.name}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })()}
+            </div>
+          </div>
+
+          {/* TABLET & MOBILE SHOWCASE (< lg): Cards in an organic distorted fanned arc framing the Matrix */}
+          <div className="flex lg:hidden flex-col items-center gap-6 w-full px-2">
+            {/* Distorted Horizontal Arc of Cards */}
+            <div className="relative w-full flex items-end justify-center -space-x-8 sm:-space-x-12 overflow-x-auto py-4 scrollbar-none">
+              {fannedCards.map((card, idx) => {
+                const isHovered = hoveredCardId === card.project.id;
+                const BadgeIcon = card.badgeIcon;
+                return (
+                  <motion.div
+                    key={card.project.id}
+                    onMouseEnter={() => {
+                      soundManager.playClick();
+                      setHoveredCardId(card.project.id);
+                    }}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onClick={() => {
+                      soundManager.playClick();
+                      onSelectProject(card.project);
+                    }}
+                    animate={
+                      isHovered
+                        ? { rotate: 0, skewX: 0, y: -24, scale: 1.12, zIndex: 60 }
+                        : {
+                            rotate: [card.baseRotate - 1.5, card.baseRotate + 2, card.baseRotate - 1.5],
+                            skewX: [card.baseSkew - 0.5, card.baseSkew + 0.5, card.baseSkew - 0.5],
+                            y: [card.baseY, card.baseY - 10, card.baseY],
+                            scale: 1,
+                            zIndex: idx + 10,
+                          }
+                    }
+                    className={`relative w-[155px] sm:w-[175px] h-[225px] sm:h-[250px] shrink-0 rounded-[22px] p-3 bg-[#0C0E14] text-white ${card.accentBorder} cursor-pointer group shadow-xl overflow-hidden flex flex-col justify-between`}
+                  >
+                    <div className="flex items-center justify-between z-20">
+                      <div className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs ${card.badgeBg}`}>
+                        <BadgeIcon className="w-4 h-4 stroke-[2.2]" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-white/10 text-white uppercase tracking-wider">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <div className="relative my-auto w-full h-[110px] rounded-xl overflow-hidden bg-black/40 flex items-center justify-center">
+                      <CardArtwork type={card.project.cardArtworkType} name={card.project.name} className="w-full h-full" />
+                    </div>
+                    <div className="z-20 pt-1 border-t border-white/10">
+                      <div className="text-[9px] font-mono text-[#D8FF63] uppercase tracking-wider font-bold truncate">
+                        {card.project.domain.split(' ')[0]}
+                      </div>
+                      <div className="font-headline text-sm font-bold uppercase tracking-tight text-white truncate">
+                        {card.project.name}
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* GitHub Activity Matrix anchored below on mobile */}
+            <div className="w-full max-w-2xl">
+              <GitHubActivityMatrix className="w-full shadow-2xl" />
+            </div>
           </div>
         </motion.div>
 
         {/* Subtle Bottom Instruction Indicator */}
-        <div className="w-full flex items-center justify-center pt-2 pb-2 text-[10px] font-mono text-gray-400">
-          <span>✦ Hover to inspect · Click any card to launch 5-chapter journey</span>
+        <div className="w-full flex items-center justify-center pt-3 pb-1 text-[11px] font-mono text-gray-400/80">
+          <span>✦ Select any system to inspect architectural journey</span>
         </div>
       </div>
     </section>
